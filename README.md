@@ -1,6 +1,22 @@
 # A.M.A. — AI Media Analysis
 
-AI-powered media analysis and reporting. Upload files, track processing, and view generated insights and reports. Built with React, Vite, Tailwind, and Firebase.
+**AI-powered media analysis and reporting platform**
+
+A.M.A. (AI Media Analysis) is a web application that allows users to upload various media files (PDFs, documents, images, audio, video) and receive comprehensive AI-powered analysis reports. The system processes uploaded files, extracts content, analyzes patterns and entities, and generates detailed reports in multiple formats (executive, research, student, bullet points).
+
+**What it does:**
+- Users can upload up to 20 files at once (PDF, DOCX, images, audio, video)
+- Files are processed asynchronously with real-time progress tracking
+- AI generates comprehensive analysis reports with:
+  - Executive summaries
+  - Key insights and highlights
+  - Contradictions and patterns
+  - Trends and recommendations
+- Reports can be regenerated in different tones/styles
+- Full job history and notification system
+- Modern, responsive UI with dark mode support
+
+Built with React, TypeScript, Vite, Tailwind CSS, and Firebase (Authentication, Firestore, Storage).
 
 ## Features
 
@@ -96,9 +112,60 @@ npm run build
 
 Outputs to `dist/`. Serve with any static host (Vercel, Netlify, Firebase Hosting, etc.).
 
-## Notes
+## Project Overview
 
-- Supabase artifacts were removed; the app uses Firebase.
-- Some Firebase calls assume Firestore collections:
-  - `processing_jobs`, `processing_files`, `file_chunks`, `reports`, `users`
-  Ensure your security rules allow access for authenticated users.
+### What This Project Does
+
+**A.M.A.** is a comprehensive media analysis platform that:
+
+1. **File Upload & Processing**
+   - Accepts multiple file types: PDF, DOCX, images (JPG, PNG), audio (MP3, WAV), video (MP4)
+   - Uploads files to Firebase Storage
+   - Tracks processing jobs with real-time progress updates
+
+2. **AI-Powered Analysis**
+   - Extracts and analyzes content from uploaded files
+   - Identifies key entities, patterns, and insights
+   - Detects contradictions and trends across multiple documents
+
+3. **Report Generation**
+   - Creates comprehensive analysis reports
+   - Supports multiple report tones: Executive, Research, Student, Bullet Points
+   - Reports include executive summaries, key insights, highlights, contradictions, trends, and recommendations
+   - Reports can be downloaded as Markdown files
+
+4. **User Features**
+   - Email/password authentication or anonymous guest access
+   - Job history tracking
+   - Real-time notifications
+   - Light/dark theme toggle
+   - User profile management
+
+### Architecture
+
+- **Frontend**: React 18 with TypeScript, Vite for fast development
+- **Styling**: Tailwind CSS with custom theme
+- **Backend Services**: Firebase
+  - Authentication (Email/Password, Anonymous)
+  - Firestore (jobs, files, reports, users)
+  - Storage (file uploads)
+- **State Management**: React Hooks (useState, useEffect, useCallback)
+- **Icons**: Lucide React
+
+### Firebase Collections
+
+The app uses the following Firestore collections:
+- `processing_jobs` - Job metadata and status
+- `processing_files` - Uploaded file information
+- `file_chunks` - Processed file chunks
+- `reports` - Generated analysis reports
+- `users` - User profile data
+
+**Important**: Configure Firebase Security Rules to allow authenticated users to read/write their own data.
+
+### Development Notes
+
+- The app includes demo Firebase configuration for local development (no real Firebase project required to start)
+- For production, create a `.env` file from `.env.example` with your Firebase credentials
+- File processing is currently simulated - integrate with actual AI services as needed
+# Content_Extractor

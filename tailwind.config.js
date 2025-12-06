@@ -17,10 +17,28 @@ export default {
           900: '#0c4a6e',
           950: '#082f49',
         },
+        neon: {
+          blue: '#00f3ff',
+          purple: '#bc13fe',
+          pink: '#ff00ff',
+          green: '#0aff00',
+        },
+        space: {
+          900: '#050510',
+          800: '#0a0a20',
+          700: '#151530',
+        }
+      },
+      boxShadow: {
+        'neon-blue': '0 0 5px theme("colors.neon.blue"), 0 0 20px theme("colors.neon.blue")',
+        'neon-purple': '0 0 5px theme("colors.neon.purple"), 0 0 20px theme("colors.neon.purple")',
+        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeIn: {

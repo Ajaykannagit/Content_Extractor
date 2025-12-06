@@ -36,23 +36,15 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
     }
   }, [errors]);
 
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDragging(false);
+  const addError = useCallback((message: string) => {
+    const id = Date.now().toString();
+    setErrors(prev => [...prev, { id, message }]);
+  }, []);
 
-      if (disabled) return;
-
-      const droppedFiles = Array.from(e.dataTransfer.files);
-      validateAndAddFiles(droppedFiles);
-    },
-    [disabled, validateAndAddFiles]
-  );
-
-  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    const newFiles = Array.from(e.target.files);
-    validateAndAddFiles(newFiles);
+  const formatFileSize = (bytes: number) => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
   const validateAndAddFiles = useCallback((files: File[]) => {
@@ -91,11 +83,25 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
     // All validations passed, add files
     setSelectedFiles(prev => [...prev, ...files]);
     setUploadReady(true);
-  }, [selectedFiles.length, maxFiles, allowedFileTypes, maxFileSize]);
+  }, [selectedFiles.length, maxFiles, allowedFileTypes, maxFileSize, addError]);
 
-  const addError = (message: string) => {
-    const id = Date.now().toString();
-    setErrors(prev => [...prev, { id, message }]);
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      setIsDragging(false);
+
+      if (disabled) return;
+
+      const droppedFiles = Array.from(e.dataTransfer.files);
+      validateAndAddFiles(droppedFiles);
+    },
+    [disabled, validateAndAddFiles]
+  );
+
+  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    const newFiles = Array.from(e.target.files);
+    validateAndAddFiles(newFiles);
   };
 
   const removeFile = (index: number) => {
@@ -112,12 +118,6 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
       setSelectedFiles([]);
       setUploadReady(false);
     }
-  };
-
-  const formatFileSize = (bytes: number) => {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
   const getFileIcon = (fileName: string) => {

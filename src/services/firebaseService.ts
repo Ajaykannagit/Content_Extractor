@@ -20,11 +20,11 @@ export async function getProcessingJob(jobId: string): Promise<ProcessingJob | n
   try {
     const jobRef = doc(db, 'processing_jobs', jobId);
     const jobDoc = await getDoc(jobRef);
-    
+
     if (jobDoc.exists()) {
       return jobDoc.data() as ProcessingJob;
     }
-    
+
     return null;
   } catch (error) {
     console.error('Error getting processing job:', error);
@@ -62,7 +62,7 @@ export async function getFilesForJob(jobId: string): Promise<UploadedFile[]> {
   try {
     const filesQuery = query(collection(db, 'processing_files'), where('job_id', '==', jobId));
     const filesSnapshot = await getDocs(filesQuery);
-    
+
     return filesSnapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
@@ -73,7 +73,7 @@ export async function getFilesForJob(jobId: string): Promise<UploadedFile[]> {
   }
 }
 
-export async function saveFileChunks(fileId: string, chunks: Array<{content: string; summary: string}>): Promise<void> {
+export async function saveFileChunks(fileId: string, chunks: Array<{ content: string; summary: string }>): Promise<void> {
   try {
     for (let i = 0; i < chunks.length; i++) {
       const chunkRef = doc(db, 'file_chunks', `${fileId}_chunk_${i}`);
@@ -91,17 +91,17 @@ export async function saveFileChunks(fileId: string, chunks: Array<{content: str
   }
 }
 
-export async function getFileChunks(fileId: string): Promise<Array<{content: string; summary: string; chunk_index: number}>> {
+export async function getFileChunks(fileId: string): Promise<Array<{ content: string; summary: string; chunk_index: number }>> {
   try {
     const chunksQuery = query(collection(db, 'file_chunks'), where('file_id', '==', fileId));
     const chunksSnapshot = await getDocs(chunksQuery);
-    
+
     const chunks = chunksSnapshot.docs.map(doc => ({
       content: doc.data().content,
       summary: doc.data().summary,
       chunk_index: doc.data().chunk_index
     }));
-    
+
     // Sort by chunk index
     return chunks.sort((a, b) => a.chunk_index - b.chunk_index);
   } catch (error) {
@@ -127,7 +127,7 @@ export async function getReportsForJob(jobId: string): Promise<GeneratedReport[]
   try {
     const reportsQuery = query(collection(db, 'reports'), where('job_id', '==', jobId));
     const reportsSnapshot = await getDocs(reportsQuery);
-    
+
     return reportsSnapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
@@ -139,7 +139,7 @@ export async function getReportsForJob(jobId: string): Promise<GeneratedReport[]
 }
 
 // Additional user profile helpers used by UI
-export async function updateUserProfile(uid: string, updates: Record<string, any>): Promise<void> {
+export async function updateUserProfile(uid: string, updates: Record<string, unknown>): Promise<void> {
   try {
     const userRef = doc(db, 'users', uid);
     await updateDoc(userRef, {
